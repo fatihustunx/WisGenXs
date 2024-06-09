@@ -16,7 +16,33 @@ namespace ExGen
 
             // Console.ReadLine();
 
-            Run();
+
+
+            // Run();
+
+            App.VarliklariKaydet();
+
+            var i = App.VarliklariListele();
+            var varlik = App.VarligiGoster(i);
+
+            if(varlik == null)
+            {
+                return;
+            }
+
+            App.VarlikOlustur(varlik);
+            App.VarlikGetir(varlik);
+            App.VarliklariGetir(varlik);
+            App.VarlikGuncelle(varlik);
+            App.VarlikSil(varlik);
+
+            App.VarlikOlusturOzelliginiControlleraEkle(varlik);
+            App.VarlikGetirOzelliginiControlleraEkle(varlik);
+            App.VarliklariGetirOzelliginiControlleraEkle(varlik);
+            App.VarlikGuncelleOzelliginiControlleraEkle(varlik);
+            App.VarlikSilOzelliginiControlleraEkle(varlik);
+
+            Console.WriteLine("Success.");
         }
 
         public static void Run()
