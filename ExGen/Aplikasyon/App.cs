@@ -26,6 +26,10 @@ namespace ExGen.Aplikasyon
 
         public static string varliklarYolu = "";
 
+        public static string contextYolu = "";
+
+        public static string konfigürasyonlarYolu = "";
+
         public static string ozelliklerYolu = "";
 
         public static string controllersYolu = "";
@@ -43,6 +47,10 @@ namespace ExGen.Aplikasyon
             varliklarYolu = Path.Combine(secilenProje, "Features", "Entities");
             ozelliklerYolu = Path.Combine(secilenProje, "Features", "Features");
             controllersYolu = Path.Combine(secilenProje, "Web.Apixs", "Controllers");
+
+            konfigürasyonlarYolu = Path.Combine(secilenProje, "Features", "Entities", "Configurations");
+
+            contextYolu = Path.Combine(secilenProje, "Features", "Entities", "Contexts");
         }
     }
 }

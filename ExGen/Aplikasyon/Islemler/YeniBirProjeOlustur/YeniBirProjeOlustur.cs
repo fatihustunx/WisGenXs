@@ -12,7 +12,7 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirProjeOlustur
     {
         public static void Run()
         {
-            Console.Write("What is the new project name ? -> ");
+            Console.Write("\nYeni projenin adı ne ? -> ");
 
             var inWords = Console.ReadLine();
 
@@ -42,7 +42,7 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirProjeOlustur
             }
             if (error.Length > 0)
             {
-                Console.WriteLine("Errors -> " + error);
+                Console.WriteLine("\n" + error);
             }
 
             ChangeDirectories(inWords);

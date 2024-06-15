@@ -11,11 +11,27 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle
     {
         public static void Calistir()
         {
-            BirProjeSec.Sec();
+            if (BirProjeSec.Sec())
+            {
+                var varlik = BirValikSec.Sec();
 
-            var varlik = BirValikSec.Sec();
+                if(varlik != null)
+                {
+                    BirOzellikSec.Sec(varlik);
+                }
+                else
+                {
+                    Console.WriteLine("\nErrors.");
 
-            BirOzellikSec.Sec(varlik);
+                    return;
+                }
+            }
+            else
+            {
+                Console.WriteLine("\nErrors.");
+
+                return;
+            }
         }
     }
 }

@@ -10,18 +10,25 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
     {
         private static List<string> Projeler = new List<string>();
 
-        public static void Sec()
+        public static bool Sec()
         {
             Projeler.Clear();
 
             var projeler = new DirectoryInfo(App.currDirProjeler);
+
+            if (!Directory.Exists(projeler.FullName))
+            {
+                Directory.CreateDirectory(projeler.FullName);
+            }
 
             foreach (var proje in projeler.GetDirectories())
             {
                 Projeler.Add(proje.Name);
             }
 
-            Console.WriteLine("***");
+            Console.WriteLine("\n***");
+
+            if (!Projeler.Any()) { return false; }
 
             Console.WriteLine("\n" +
                 "* Bir Proje Seçiniz..." +
@@ -57,6 +64,8 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
             }
 
             App.BirProjeSec(Projeler[secilenOpsiyon - 1]);
+
+            return true;
         }
     }
 }

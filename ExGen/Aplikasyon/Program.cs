@@ -13,20 +13,20 @@ namespace ExGen.Aplikasyon
     {
         static void Main(string[]? args)
         {
-            //Console.WriteLine("***");
+            Console.WriteLine("***");
 
-            //Console.WriteLine("1.Yeni Bir Proje Oluştur.");
-            //Console.WriteLine("2.Yeni Bir Özellik Ekle.");
+            Console.WriteLine("1.Yeni Bir Proje Oluştur.");
+            Console.WriteLine("2.Yeni Bir Özellik Ekle.");
 
-            //Console.Write("\nBir işlem seçiniz : ");
-            //var islemSec = Console.ReadLine();
+            Console.Write("\nBir işlem seçiniz : ");
+            var islemSec = Console.ReadLine();
 
-            //switch (islemSec)
-            //{
-            //    case "1": YeniBirProjeOlustur.Run(); break;
-            //    case "2": YeniBirOzellikEkle.Calistir(); break;
-            //    default: Console.WriteLine("Errors"); break;
-            //}
+            switch (islemSec)
+            {
+                case "1": YeniBirProjeOlustur.Run(); break;
+                case "2": YeniBirOzellikEkle.Calistir(); break;
+                default: Console.WriteLine("Errors."); break;
+            }
         }
     }
 }

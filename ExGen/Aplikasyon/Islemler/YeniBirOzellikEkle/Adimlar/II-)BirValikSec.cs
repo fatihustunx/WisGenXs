@@ -10,11 +10,22 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
 {
     public class BirValikSec
     {
-        public static List<Varlik> Varliklar = new List<Varlik>();
+        private static List<Varlik> Varliklar = new List<Varlik>();
+
+        private static string konfigürasyon = "using Microsoft.EntityFrameworkCore;\r\nusing Microsoft.EntityFrameworkCore.Metadata.Builders;\r\nusing System;" +
+            "\r\nusing System.Collections.Generic;\r\nusing System.Linq;\r\nusing System.Text;\r\nusing System.Threading.Tasks;\r\n\r\n" +
+            "namespace Features.Entities.Configurations\r\n{\r\n    public class AppEntityConfiguration : IEntityTypeConfiguration<AppEntity>\r\n" +
+            "    {\r\n        public void Configure(EntityTypeBuilder<AppEntity> builder)\r\n        {\r\n" +
+            "            builder.ToTable(\"AppEntities\").HasKey(c => c.Id);\r\n        }\r\n    }\r\n}";
 
         public static Varlik Sec()
         {
             VarliklariKaydet();
+
+            if (!Varliklar.Any())
+            {
+                return null;
+            }
 
             return VarlikSec();
         }
@@ -33,7 +44,9 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
 
                 string classPattern2 = @"\bpublic\s+class\s+(\w+)\s*(?::\s*[\w\s,]*)?{([\s\S]*?)\n}";
 
-                Match classMatch = Regex.Match(varlikDosyasiIcerik, classPattern2);
+                string classPattern3 = @"\bpublic\s+class\s+(\w+)\s*:\s*IEntity\s*{([\s\S]*?)\n}";
+
+                Match classMatch = Regex.Match(varlikDosyasiIcerik, classPattern3);
 
                 var varlik = new Varlik();
 
@@ -59,17 +72,46 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
                             varlik.VarlikOzellikleri.Add(propertyDefinition);
                         }
                     }
-                    else
-                    {
-                        Console.WriteLine("Özellikler Yok.");
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("Entity Yok.");
-                }
 
-                Varliklar.Add(varlik);
+                    Varliklar.Add(varlik);
+                }
+            }
+        }
+
+        private static void VarligiContexteEkle(Varlik varlik)
+        {
+            var context = App.contextYolu + "/AppDbContext.cs";
+
+            var icerik = File.ReadAllText(context);
+
+            if (icerik.Contains(varlik.VarlikAdi + "s")) { return; }
+
+            var eklenecekVarliginContextIcerigi = $"public DbSet<{varlik.VarlikAdi}> " +
+                $"{varlik.VarlikAdi}s {{ get; set; }}\n\t//@AppEntities";
+
+            icerik = icerik.Replace("//@AppEntities", eklenecekVarliginContextIcerigi);
+
+            using (StreamWriter writer = new StreamWriter(context))
+            {
+                writer.WriteAsync(icerik);
+            }
+        }
+
+        private static void VarliginKonfigürasyonunuEkle(Varlik varlik)
+        {
+            var konfig = App.konfigürasyonlarYolu + "/" + varlik.VarlikAdi + "Configuration.cs";
+
+            if(File.Exists(konfig)) { return; }
+
+            var icerik = konfigürasyon;
+
+            icerik = icerik.Replace("AppEntity", varlik.VarlikAdi);
+
+            icerik = icerik.Replace("AppEntities",varlik.VarlikAdi + "s");
+
+            using (StreamWriter writer = new StreamWriter(konfig))
+            {
+                writer.WriteAsync(icerik);
             }
         }
 
@@ -77,7 +119,7 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
         {
             int i = 1;
 
-            Console.WriteLine("***");
+            Console.WriteLine("\n***");
 
             Console.WriteLine("\n" +
                 "* Bir Varlik Seçiniz..." +
@@ -110,7 +152,13 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
                 }
             }
 
-            return Varliklar[secilenOpsiyon - 1];
+            var secilenVarlik = Varliklar[secilenOpsiyon - 1];
+
+            VarliginKonfigürasyonunuEkle(secilenVarlik);
+
+            VarligiContexteEkle(secilenVarlik);
+
+            return secilenVarlik;
         }
     }
 }
