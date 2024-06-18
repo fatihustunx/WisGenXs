@@ -8,10 +8,10 @@ namespace ExGen.Operasyonlar.Controller
 {
     public class Fonksiyonlar
     {
-        public static string controllerClass = "using Features.Features;\r\nusing MediatR;\r\nusing Microsoft.AspNetCore.Http;\r\nusing Microsoft.AspNetCore.Mvc;\r\n\r\n" +
+        public static string controllerClass = "using MediatR;\r\nusing Features.Features;\r\nusing Microsoft.AspNetCore.Mvc;\r\n\r\n" +
             "namespace Web.Apixs.Controllers\r\n{\r\n    [Route(\"api/[controller]\")]\r\n    [ApiController]\r\n    public class AppEntitiesController : ControllerBase\r\n    {\r\n" +
             "        private readonly IMediator _mediator;\r\n\r\n        public AppEntitiesController(IMediator mediator)\r\n        {\r\n            _mediator = mediator;\r\n" +
-            "        }\r\n\r\n        //@Creates\r\n\r\n        //@Getis\r\n\r\n        //@Gets\r\n\r\n        //@Updates\r\n\r\n        //@Deletes\r\n\r\n    }\r\n}";
+            "        }\r\n\r\n        //@Creates\r\n\r\n        //@Getis\r\n\r\n        //@Gets\r\n\r\n        //@Updates\r\n\r\n        //@Deletes\r\n    }\r\n}";
 
         public static string controllerOlusturFonksiyonu = "[HttpPost]\r\n        public async Task<IActionResult> Add(AppEntityFeatureRequest req)\r\n        {\r\n" +
             "            var res = await _mediator.Send(req);\r\n\r\n            return Ok(res);\r\n        }";

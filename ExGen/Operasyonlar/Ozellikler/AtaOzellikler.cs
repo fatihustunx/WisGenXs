@@ -22,17 +22,17 @@ namespace ExGen.Operasyonlar.Ozellikler
         private GuncelleFonks guncelleFonks = new();
         private SilFonks silFonks = new();
 
-        public void Calistir(int sec)
+        public void Calistir(int sec, List<int> ekOzellikler)
         {
             OzelliklerDosyasiOlustur(varlik);
 
             switch (sec)
             {
-                case 1: olusturFonks.OlusturOzelligiEkle(varlik); break;
-                case 2: getirFonks.GetirOzelligiEkle(varlik); break;
-                case 3: hepsiniGetirFonks.HepsiniGetirOzelligiEkle(varlik); break;
-                case 4: guncelleFonks.GuncelleOzelligiEkle(varlik); break;
-                case 5: silFonks.SilOzelligiEkle(varlik); break;
+                case 1: olusturFonks.OlusturOzelligiEkle(varlik, ekOzellikler); break;
+                case 2: getirFonks.GetirOzelligiEkle(varlik, ekOzellikler); break;
+                case 3: hepsiniGetirFonks.HepsiniGetirOzelligiEkle(varlik, ekOzellikler); break;
+                case 4: guncelleFonks.GuncelleOzelligiEkle(varlik, ekOzellikler); break;
+                case 5: silFonks.SilOzelligiEkle(varlik, ekOzellikler); break;
                 default: break;
             }
         }
@@ -80,6 +80,34 @@ namespace ExGen.Operasyonlar.Ozellikler
                 Directory.CreateDirectory(Fonksiyonlar.ozellikKomutlarKlasor);
                 Directory.CreateDirectory(Fonksiyonlar.ozellikSorgularKlasor);
             }
+        }
+
+        public static string OzellikleriAls(List<string> sOzellikler
+            ,bool ekOzellikVarMi, bool alls=false)
+        {
+            int i = 1;
+
+            string ozellikler = "\n\t";
+
+            if (alls) { ozellikler = "\n\t\t"; }
+
+            foreach (var ozellik in sOzellikler)
+            {
+                if (i == sOzellikler.Count)
+                {
+                    ozellikler += ozellik;
+
+                    break;
+                }
+
+                ozellikler += ozellik + "\n\t";
+
+                if (alls) { ozellikler += "\t"; }
+
+                i++;
+            }
+
+            return ozellikler;
         }
     }
 }

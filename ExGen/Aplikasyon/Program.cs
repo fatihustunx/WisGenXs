@@ -26,7 +26,7 @@ namespace ExGen.Aplikasyon
                 case "1": YeniBirProjeOlustur.Run(); break;
                 case "2": YeniBirOzellikEkle.Calistir(); break;
                 default: Console.WriteLine("Errors."); break;
-            }
+            } 
         }
     }
 }

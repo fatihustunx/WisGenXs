@@ -60,6 +60,8 @@ namespace ExGen.Operasyonlar.Controller
             {
                 var controllerClassIcerik = Fonksiyonlar.controllerClass.Replace("AppEntities", varlik.VarlikAdi + "s");
 
+                controllerClassIcerik = controllerClassIcerik.Replace("Features.Features", "Features.Features." + varlik.VarlikAdi + "s");
+
                 using (StreamWriter writer = new StreamWriter(controllerYolu))
                 {
                     writer.WriteAsync(controllerClassIcerik);

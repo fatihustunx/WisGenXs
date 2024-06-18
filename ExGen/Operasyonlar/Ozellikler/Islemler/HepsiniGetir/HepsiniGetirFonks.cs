@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ExGen.Operasyonlar.Ozellikler.xEkOzellikler;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,24 +10,9 @@ namespace ExGen.Operasyonlar.Ozellikler.Islemler.HepsiniGetir
 {
     public class HepsiniGetirFonks
     {
-        public void HepsiniGetirOzelligiEkle(Varlik varlik)
+        public void HepsiniGetirOzelligiEkle(Varlik varlik, List<int> ekOzellikler)
         {
-            int i = 1;
-
-            string ozellikler = "";
-
-            foreach (var ozellik in varlik.VarlikOzellikleri)
-            {
-                if (i == varlik.VarlikOzellikleri.Count)
-                {
-                    ozellikler += ozellik;
-
-                    break;
-                }
-                ozellikler += ozellik + "\n\t";
-
-                i++;
-            }
+            var ozellikler = AtaOzellikler.OzellikleriAls(varlik.VarlikOzellikleri, ekOzellikler.Count > 0, true);
 
             var yeniVarliklariGetirClass = Fonksiyonlar.ozellikHepsiniGetirClass.Replace("//@Properties", ozellikler);
 
@@ -36,6 +22,12 @@ namespace ExGen.Operasyonlar.Ozellikler.Islemler.HepsiniGetir
 
             yeniVarliklariGetirClass = yeniVarliklariGetirClass.Replace("AppEntities", varlik.VarlikAdi + "s");
 
+            yeniVarliklariGetirClass = EkOzellikler.Calistir(ekOzellikler, yeniVarliklariGetirClass, false);
+
+            yeniVarliklariGetirClass = yeniVarliklariGetirClass.Replace("AppEntityFeature3", varlik.VarlikAdi + "sGetir");
+
+            yeniVarliklariGetirClass = yeniVarliklariGetirClass.Replace("AppEntityFeatures", varlik.VarlikAdi + "Ozellikler");
+
             using (StreamWriter writer = new StreamWriter(Fonksiyonlar.ozellikSorgularKlasor + "/" + varlik.VarlikAdi + "sGetir.cs"))
             {
                 writer.WriteAsync(yeniVarliklariGetirClass);
@@ -43,4 +35,3 @@ namespace ExGen.Operasyonlar.Ozellikler.Islemler.HepsiniGetir
         }
     }
 }
-

@@ -87,7 +87,7 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
             if (icerik.Contains(varlik.VarlikAdi + "s")) { return; }
 
             var eklenecekVarliginContextIcerigi = $"public DbSet<{varlik.VarlikAdi}> " +
-                $"{varlik.VarlikAdi}s {{ get; set; }}\n\t//@AppEntities";
+                $"{varlik.VarlikAdi}s {{ get; set; }}\n\t\t//@AppEntities";
 
             icerik = icerik.Replace("//@AppEntities", eklenecekVarliginContextIcerigi);
 

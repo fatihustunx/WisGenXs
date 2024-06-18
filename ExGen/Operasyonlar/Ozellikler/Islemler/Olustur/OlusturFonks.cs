@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ExGen.Operasyonlar.Ozellikler.xEkOzellikler;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,30 +10,28 @@ namespace ExGen.Operasyonlar.Ozellikler.Islemler.Olustur
 {
     public class OlusturFonks
     {
-        public void OlusturOzelligiEkle(Varlik varlik)
+        public void OlusturOzelligiEkle(Varlik varlik, List<int> ekOzellikler)
         {
-            int i = 1;
-
-            string ozellikler = "";
-
-            foreach (var ozellik in varlik.VarlikOzellikleri)
-            {
-                if (i == varlik.VarlikOzellikleri.Count)
-                {
-                    ozellikler += ozellik;
-
-                    break;
-                }
-                ozellikler += ozellik + "\n\t";
-
-                i++;
-            }
+            var ozellikler = AtaOzellikler.OzellikleriAls(varlik.VarlikOzellikleri, ekOzellikler.Count > 0);
 
             var yeniOlusturulanVarlikClass = Fonksiyonlar.ozellikOlusturClass.Replace("//@Properties", ozellikler);
+
+            if (!(ekOzellikler.Count > 0))
+            {
+                yeniOlusturulanVarlikClass = yeniOlusturulanVarlikClass.Replace("//@sProperties", ozellikler);
+            }
+            else
+            {
+                yeniOlusturulanVarlikClass = yeniOlusturulanVarlikClass.Replace("//@sProperties", "\n" + ozellikler);
+            }
 
             yeniOlusturulanVarlikClass = yeniOlusturulanVarlikClass.Replace("AppEntity", varlik.VarlikAdi);
 
             yeniOlusturulanVarlikClass = yeniOlusturulanVarlikClass.Replace(varlik.VarlikAdi + "Feature", varlik.VarlikAdi + "Olustur");
+
+            yeniOlusturulanVarlikClass = EkOzellikler.Calistir(ekOzellikler, yeniOlusturulanVarlikClass, true);
+
+            yeniOlusturulanVarlikClass = yeniOlusturulanVarlikClass.Replace("AppEntityFeatures", varlik.VarlikAdi + "Ozellikler");
 
             using (StreamWriter writer = new StreamWriter(Fonksiyonlar.ozellikKomutlarKlasor + "/" + varlik.VarlikAdi + "Olustur.cs"))
             {

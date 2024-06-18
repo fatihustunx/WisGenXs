@@ -37,16 +37,18 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
 
             bool secimDogruMu = false;
 
+            List<int> ekOzellikler;
+
             while (!secimDogruMu)
             {
                 switch (islemSec)
                 {
-                    case "1": OlusturOzelligiSec(varlik); secimDogruMu = true; break;
-                    case "2": GetirOzelligiSec(varlik); secimDogruMu = true; break;
-                    case "3": HepsiniGetirOzelligiSec(varlik); secimDogruMu = true; break;
-                    case "4": GuncelleOzelligiSec(varlik); secimDogruMu = true; break;
-                    case "5": SilOzelligiSec(varlik); secimDogruMu = true; break;
-                    case "6": BütünOzelligiSec(varlik); secimDogruMu = true; break;
+                    case "1": ekOzellikler = IV__EkOzelliklerSec.Calistir(); OlusturOzelligiSec(varlik,ekOzellikler); secimDogruMu = true; break;
+                    case "2": ekOzellikler = IV__EkOzelliklerSec.Calistir(); GetirOzelligiSec(varlik,ekOzellikler); secimDogruMu = true; break;
+                    case "3": ekOzellikler = IV__EkOzelliklerSec.Calistir(); HepsiniGetirOzelligiSec(varlik,ekOzellikler); secimDogruMu = true; break;
+                    case "4": ekOzellikler = IV__EkOzelliklerSec.Calistir(); GuncelleOzelligiSec(varlik,ekOzellikler); secimDogruMu = true; break;
+                    case "5": ekOzellikler = IV__EkOzelliklerSec.Calistir(); SilOzelligiSec(varlik,ekOzellikler); secimDogruMu = true; break;
+                    case "6": ekOzellikler = IV__EkOzelliklerSec.Calistir(); BütünOzelligiSec(varlik,ekOzellikler); secimDogruMu = true; break;
                     default:
                         Console.WriteLine("Geçersiz seçim, lütfen tekrar deneyin.");
                         secimDogruMu = false; break;
@@ -54,69 +56,69 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
             }
         }
 
-        private static void OlusturOzelligiSec(Varlik varlik)
+        private static void OlusturOzelligiSec(Varlik varlik, List<int> ekOzellikler)
         {
             AtaController.varlik = varlik;
             AtaOzellikler.varlik = varlik;
 
-            AtaOzellikler.Calistir(1);
+            AtaOzellikler.Calistir(1,ekOzellikler);
             AtaController.Calistir(1);
 
             Console.Write("\nSuccess.");
         }
 
-        private static void GetirOzelligiSec(Varlik varlik)
+        private static void GetirOzelligiSec(Varlik varlik, List<int> ekOzellikler)
         {
             AtaController.varlik = varlik;
             AtaOzellikler.varlik = varlik;
 
-            AtaOzellikler.Calistir(2);
+            AtaOzellikler.Calistir(2,ekOzellikler);
             AtaController.Calistir(2);
 
             Console.Write("\nSuccess.");
         }
 
-        private static void HepsiniGetirOzelligiSec(Varlik varlik)
+        private static void HepsiniGetirOzelligiSec(Varlik varlik, List<int> ekOzellikler)
         {
             AtaController.varlik = varlik;
             AtaOzellikler.varlik = varlik;
 
-            AtaOzellikler.Calistir(3);
+            AtaOzellikler.Calistir(3,ekOzellikler);
             AtaController.Calistir(3);
 
             Console.Write("\nSuccess.");
         }
 
-        private static void GuncelleOzelligiSec(Varlik varlik)
+        private static void GuncelleOzelligiSec(Varlik varlik, List<int> ekOzellikler)
         {
             AtaController.varlik = varlik;
             AtaOzellikler.varlik = varlik;
 
-            AtaOzellikler.Calistir(4);
+            AtaOzellikler.Calistir(4,ekOzellikler);
             AtaController.Calistir(4);
 
             Console.Write("\nSuccess.");
         }
 
-        private static void SilOzelligiSec(Varlik varlik)
+        private static void SilOzelligiSec(Varlik varlik, List<int> ekOzellikler)
         {
             AtaController.varlik = varlik;
             AtaOzellikler.varlik = varlik;
 
-            AtaOzellikler.Calistir(5);
+            AtaOzellikler.Calistir(5,ekOzellikler);
             AtaController.Calistir(5);
 
             Console.Write("\nSuccess.");
         }
 
-        private static void BütünOzelligiSec(Varlik varlik)
+        private static void BütünOzelligiSec(Varlik varlik, List<int> ekOzellikler)
         {
             AtaController.varlik = varlik;
             AtaOzellikler.varlik = varlik;
 
             for (int i = 1; i <= 5; i++)
             {
-                AtaOzellikler.Calistir(i);
+                AtaOzellikler.Calistir(i,ekOzellikler);
                 AtaController.Calistir(i);
             }
 
