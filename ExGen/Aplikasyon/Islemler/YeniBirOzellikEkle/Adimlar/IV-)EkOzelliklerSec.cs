@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
 {
@@ -10,53 +6,69 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
     {
         public static List<int> Calistir()
         {
-            List<int> selections;
-            do
+            Console.Clear();
+
+            Program.AnaBaslik
+                ("\nEk Özellikleri Seç..");
+
+            Console.WriteLine("\n\t\tEk Özellikler..." +
+                    "\n");  
+
+            Console.WriteLine("\t\tBirden fazla seçim için" +
+                " numaraları virgülle ayırın. :)\n");
+
+            Console.WriteLine("\t\t1. Logging");
+
+            Console.WriteLine("\t\t2. Caching");
+
+            Console.WriteLine("\n\t\t3. Authentications");
+
+            List<int> secimler;
+
+            var control = false;
+
+            while (!control)
             {
-                Console.WriteLine("Ek özellikler seçimlerinizi yapın (birden fazla seçim için numaraları virgülle ayırın):");
+                Console.Write("\n\t\tSeçimleriniz: ");
 
-                Console.WriteLine("1. Logging");
-                Console.WriteLine("2. Caching");
+                string input = Console.ReadLine();
 
-                Console.WriteLine("3. Authentications");
+                List<string> inputs = input.Split(',')
+                                           .Select(x => x.Trim())
+                                           .ToList();
 
-                selections = GetUserSelections();
+                if (inputs.Any(x => !int.TryParse(x, out _)))
+                {
+                    Program.Error("\n\t\tGeçersiz karakterler girdiniz." +
+                        " Lütfen sadece numaraları girin.");
+                }
+                else
+                {
+                    secimler = inputs.Select(int.Parse).ToList();
 
-            } while (!ValidateSelections(selections));
+                    if (SecimlerDogruMu(secimler))
+                    {
+                        Program.Success("\n\t\tSuccess");
 
-            Console.WriteLine("\nSuccess");
-
-            return selections;
+                        return secimler;
+                    }
+                }
+            }
+            return new();
         }
 
-        private static bool ValidateSelections(List<int> selections)
+        private static bool SecimlerDogruMu(List<int> secimler)
         {
-            var validOptions = new HashSet<int> { 1, 2, 3 };
-            bool allValid = selections.All(selection => validOptions.Contains(selection));
+            var secenekler = new HashSet<int> { 1, 2, 3 };
 
-            if (!allValid)
+            bool dogruMu = secimler.All(secim => secenekler.Contains(secim));
+
+            if (!dogruMu)
             {
-                Console.WriteLine("Geçersiz seçimler yaptınız. Lütfen geçerli seçenekleri girin.");
+                Program.Error("\n\t\tGeçersiz seçimler yaptınız. Lütfen geçerli seçenekleri girin.");
             }
 
-            return allValid && selections.Count > 0;
-        }
-
-        private static List<int> GetUserSelections()
-        {
-            Console.Write("Seçimleriniz: ");
-            string input = Console.ReadLine();
-            List<string> inputs = input.Split(',')
-                                       .Select(x => x.Trim())
-                                       .ToList();
-
-            if (inputs.Any(x => !int.TryParse(x, out _)))
-            {
-                Console.WriteLine("Geçersiz karakterler girdiniz. Lütfen sadece numaraları girin.");
-                return new List<int>(); // Boş liste döndürerek seçimlerin geçersiz olduğunu belirtiriz.
-            }
-
-            return inputs.Select(int.Parse).ToList();
+            return dogruMu && secimler.Count > 0;
         }
     }
 }

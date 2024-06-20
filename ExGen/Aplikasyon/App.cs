@@ -15,11 +15,13 @@ namespace ExGen.Aplikasyon
 
         public static string currDirAppxs = Path.Combine(currDirProjeler, appxs);
 
+        public static string secilenProjeAdı = "";
+
         public static string secilenProje = "";
 
-        public static string varliklarYolu = "";
-
         public static string contextYolu = "";
+
+        public static string varliklarYolu = "";
 
         public static string konfigürasyonlarYolu = "";
 
@@ -35,15 +37,17 @@ namespace ExGen.Aplikasyon
 
         public static void BirProjeSec(string projeSec)
         {
+            secilenProjeAdı = projeSec;
+
             secilenProje = Path.Combine(currDirProjeler, projeSec);
 
-            varliklarYolu = Path.Combine(secilenProje, "Features", "Entities");
+            contextYolu = Path.Combine(secilenProje, "App", "xContexts", "Apps");
+            varliklarYolu = Path.Combine(secilenProje, "App", "xContexts","Entities");
+            konfigürasyonlarYolu = Path.Combine(secilenProje, "App", "xContexts", "xConfigs");
+
             ozelliklerYolu = Path.Combine(secilenProje, "Features", "Features");
+
             controllersYolu = Path.Combine(secilenProje, "Web.Apixs", "Controllers");
-
-            konfigürasyonlarYolu = Path.Combine(secilenProje, "Features", "Entities", "Configurations");
-
-            contextYolu = Path.Combine(secilenProje, "Features", "Entities", "Contexts");
         }
     }
 }

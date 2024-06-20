@@ -12,7 +12,7 @@ namespace ExGen.Operasyonlar.Ozellikler.Islemler.Olustur
     {
         public void OlusturOzelligiEkle(Varlik varlik, List<int> ekOzellikler)
         {
-            var ozellikler = AtaOzellikler.OzellikleriAls(varlik.VarlikOzellikleri, ekOzellikler.Count > 0);
+            var ozellikler = AtaOzellikler.OzellikleriAls(varlik.VarlikOzellikleri);
 
             var yeniOlusturulanVarlikClass = Fonksiyonlar.ozellikOlusturClass.Replace("//@Properties", ozellikler);
 

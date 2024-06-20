@@ -12,40 +12,71 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirProjeOlustur
     {
         public static void Run()
         {
-            Console.Write("\nYeni projenin adı ne ? -> ");
+            var control = false;
 
-            var inWords = Console.ReadLine();
-
-            if (inWords == null
-                || inWords.Equals(App.appxs)
-                    || inWords.Length < 1)
+            while (!control)
             {
-                inWords = "AppWxs";
-            }
+                Console.Write("\n\t\t" +
+                    "Yeni projenin adı ne ? -> ");
 
-            GitRun(inWords);
+                var inWords = Console.ReadLine();
+
+                if (inWords == null
+                    || inWords.Equals(App.appxs)
+                        || inWords.Length < 1)
+                {
+                    inWords = "AppWxs";
+                }
+
+                control = GitRun(inWords);
+
+                if (control)
+                {
+                    var icControl = false;
+
+                    Console.WriteLine("\n\t\t" + inWords
+                        + " isimli proje oluşturuluyor.");
+
+                    Program.Success("\n\t\tSuccess.");
+
+                    Console.Write("\n\t\tAna menüye dönmek için Enter..");
+
+                    while (!icControl)
+                    {
+                        var secim = Console.ReadKey(true);
+
+                        if (secim.Key.Equals(ConsoleKey.Enter))
+                        {
+                            Console.Clear();
+
+                            icControl = true;
+
+                            Program.AnaBaslik();
+                        }
+                    }
+                }       
+            }
         }
 
-        private static void GitRun(string inWords)
+        private static bool GitRun(string inWords)
         {
             var command = "git clone https://github.com/fatihustunx/Appxs.git";
 
             if (!Directory.Exists(App.currDirProjeler)) { Directory.CreateDirectory(App.currDirProjeler); }
 
-            if (Directory.Exists(Path.Combine(App.currDirProjeler, inWords))) { return; }
-
-            RunCmdCommands(command, out string output, out string error, App.currDirProjeler);
-
-            if (output.Length > 0)
+            if (Directory.Exists(Path.Combine(App.currDirProjeler, inWords)))
             {
-                Console.WriteLine(output);
+                Program.Error("\n\t\tBöyle bir proje zaten var !" +
+                    "\n\t\tLütfen farklı bir proje adı giriniz.");
+
+                return false;
             }
-            if (error.Length > 0)
-            {
-                Console.WriteLine("\n" + error);
-            }
+
+            RunCmdCommands(command, App.currDirProjeler);
 
             ChangeDirectories(inWords);
+
+            return true;
         }
 
         private static void ChangeDirectories(string inWords)
@@ -68,7 +99,6 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirProjeOlustur
                     file.Delete();
                 }
             }
-
             dir.MoveTo(Path.Combine(
                 App.currDirProjeler, inWords));
 
@@ -110,7 +140,7 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirProjeOlustur
             }
         }
 
-        private static void RunCmdCommands(string command, out string output, out string error,
+        private static void RunCmdCommands(string command,
             string directory = null)
         {
             using Process process = new Process
@@ -127,10 +157,10 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirProjeOlustur
                     WorkingDirectory = directory ?? string.Empty,
                 }
             };
+
             process.Start();
+
             process.WaitForExit();
-            output = process.StandardOutput.ReadToEnd();
-            error = process.StandardError.ReadToEnd();
         }
     }
 }

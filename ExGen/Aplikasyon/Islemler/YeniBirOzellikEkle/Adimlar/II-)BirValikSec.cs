@@ -12,20 +12,18 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
     {
         private static List<Varlik> Varliklar = new List<Varlik>();
 
-        private static string konfigürasyon = "using Microsoft.EntityFrameworkCore;\r\nusing Microsoft.EntityFrameworkCore.Metadata.Builders;\r\nusing System;" +
-            "\r\nusing System.Collections.Generic;\r\nusing System.Linq;\r\nusing System.Text;\r\nusing System.Threading.Tasks;\r\n\r\n" +
-            "namespace Features.Entities.Configurations\r\n{\r\n    public class AppEntityConfiguration : IEntityTypeConfiguration<AppEntity>\r\n" +
-            "    {\r\n        public void Configure(EntityTypeBuilder<AppEntity> builder)\r\n        {\r\n" +
+        private static string konfigürasyon = "using App.xContexts.Entities;\r\nusing Microsoft.EntityFrameworkCore.Metadata.Builders;\r\n" +
+            "using Microsoft.EntityFrameworkCore;\r\n\r\nusing System;\r\n\r\nnamespace App.xContexts.xConfigs\r\n{\r\n" +
+            "    public class AppEntityConfiguration : IEntityTypeConfiguration<AppEntity>\r\n    {\r\n" +
+            "        public void Configure(EntityTypeBuilder<AppEntity> builder)\r\n        {\r\n" +
             "            builder.ToTable(\"AppEntities\").HasKey(c => c.Id);\r\n        }\r\n    }\r\n}";
 
         public static Varlik Sec()
         {
-            VarliklariKaydet();
+            Console.Clear();
 
-            if (!Varliklar.Any())
-            {
-                return null;
-            }
+            Program.AnaBaslik
+                ("\nBir Varlik Seç..");
 
             return VarlikSec();
         }
@@ -35,6 +33,8 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
             Varliklar.Clear();
 
             var varliklarKlasoru = new DirectoryInfo(varliklarYolu);
+
+            if(!varliklarKlasoru.Exists) { Directory.CreateDirectory(varliklarYolu); }
 
             foreach (FileInfo varlikDosyasi in varliklarKlasoru.GetFiles())
             {
@@ -80,11 +80,13 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
 
         private static void VarligiContexteEkle(Varlik varlik)
         {
-            var context = App.contextYolu + "/AppDbContext.cs";
+            var context = App.contextYolu + "/Contexts.cs";
 
             var icerik = File.ReadAllText(context);
 
             if (icerik.Contains(varlik.VarlikAdi + "s")) { return; }
+
+            icerik = icerik.Replace("//@AppContexts", "using App.xContexts.Entities;");
 
             var eklenecekVarliginContextIcerigi = $"public DbSet<{varlik.VarlikAdi}> " +
                 $"{varlik.VarlikAdi}s {{ get; set; }}\n\t\t//@AppEntities";
@@ -119,15 +121,12 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
         {
             int i = 1;
 
-            Console.WriteLine("\n***");
-
-            Console.WriteLine("\n" +
-                "* Bir Varlik Seçiniz..." +
-                "\n");
+            Console.WriteLine("\n\t\t"+ secilenProjeAdı + " Projesi İçerisindeki Varlıklar..." +
+                    "\n");
 
             foreach (var varlik in Varliklar)
             {
-                Console.WriteLine(i + " -> " + varlik.VarlikAdi);
+                Console.WriteLine("\t\t" + i + " -> " + varlik.VarlikAdi);
 
                 i++;
             }
@@ -138,7 +137,7 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
 
             while (!secimDogruMu)
             {
-                Console.Write("\nSeç: ");
+                Console.Write("\n\t\tBir varlık seçiniz : ");
 
                 var sec = Console.ReadLine();
 
@@ -148,17 +147,31 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
                 }
                 else
                 {
-                    Console.WriteLine("Geçersiz seçim, lütfen tekrar deneyin.");
+                    Program.Error("\n\t\tGeçersiz seçim, lütfen tekrar deneyin.");
                 }
             }
 
+            Program.Success("\n\t\tSuccess");
+
             var secilenVarlik = Varliklar[secilenOpsiyon - 1];
-
             VarliginKonfigürasyonunuEkle(secilenVarlik);
-
             VarligiContexteEkle(secilenVarlik);
 
             return secilenVarlik;
+        }
+
+        public static bool VarMi()
+        {
+            VarliklariKaydet();
+
+            if (!Varliklar.Any())
+            {
+                Program.Error("\t\tSeçmiş olduğunuz projede herhangi bir varlik yok !" +
+                            "\n\n\t\tÖncelikle seçilen proje için bir varlik oluşturunuz.");
+
+                return false;
+            }
+            return true;
         }
     }
 }

@@ -11,26 +11,58 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle
     {
         public static void Calistir()
         {
-            if (BirProjeSec.Sec())
-            {
-                var varlik = BirValikSec.Sec();
+            var control = false;
 
-                if(varlik != null)
+            while (!control)
+            {
+                if (BirProjeSec.VarMi())
                 {
-                    BirOzellikSec.Sec(varlik);
+                    if (BirProjeSec.Sec())
+                    {
+                        var varlik = BirValikSec.Sec();
+
+                        BirOzellikSec.Sec(varlik);
+
+                        Son(varlik.VarlikAdi);
+
+                        control = true;
+                    }
                 }
                 else
                 {
-                    Console.WriteLine("\nErrors.");
-
-                    return;
+                    control = true;
                 }
             }
-            else
-            {
-                Console.WriteLine("\nErrors.");
+        }
 
-                return;
+        private static void Son(string isim)
+        {
+            Console.Clear();
+
+            Program.AnaBaslik("Son");
+
+            Console.WriteLine("\n\tSeçilen Proje : " + App.secilenProjeAdı + "...\n");
+
+            Console.WriteLine("\n\tSeçilen Varlık : " + isim + "...\n");
+
+            Program.Success("\n\tİle İlgili Özellikler Başarı İle Eklenmiştir.");
+
+            Console.Write("\n\tAna menüye dönmek için Enter..");
+
+            var control = false;
+
+            while (!control)
+            {
+                var secim = Console.ReadKey(true);
+
+                if (secim.Key.Equals(ConsoleKey.Enter))
+                {
+                    Console.Clear();
+
+                    control = true;
+
+                    Program.AnaBaslik();
+                }
             }
         }
     }

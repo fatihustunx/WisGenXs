@@ -12,7 +12,7 @@ namespace ExGen.Operasyonlar.Ozellikler.Islemler.Getir
     {
         public void GetirOzelligiEkle(Varlik varlik, List<int> ekOzellikler)
         {
-            var ozellikler = AtaOzellikler.OzellikleriAls(varlik.VarlikOzellikleri,ekOzellikler.Count>0);
+            var ozellikler = AtaOzellikler.OzellikleriAls(varlik.VarlikOzellikleri);
 
             var yeniVarlikGetirClass = Fonksiyonlar.ozellikGetirClass.Replace("//@Properties", ozellikler);
 

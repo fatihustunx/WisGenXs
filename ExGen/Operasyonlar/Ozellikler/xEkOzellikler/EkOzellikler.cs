@@ -12,6 +12,8 @@ namespace ExGen.Operasyonlar.Ozellikler.xEkOzellikler
         {
             foreach(int i in ekOzellikler)
             {
+                icerik = icerik.Replace("//@ekOzellikler", "\n\t");
+
                 if (i == 1)
                 {
                     icerik = icerik.Replace("//@LogUsing", "\n" + xEkFonksiyonlar.logUsing);
@@ -41,6 +43,8 @@ namespace ExGen.Operasyonlar.Ozellikler.xEkOzellikler
                     icerik = icerik.Replace("//@AuthsParams", "\n\t" + xEkFonksiyonlar.authsParams);
                 }
             }
+            icerik = icerik.Replace("//@ekOzellikler", "");
+
             icerik = icerik.Replace("//@LogUsing", "");
             icerik = icerik.Replace("//@LogReq", "");
 

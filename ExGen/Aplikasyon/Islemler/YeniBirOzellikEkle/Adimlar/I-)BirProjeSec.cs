@@ -1,55 +1,36 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar;
 
-namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
+using System;
+public class BirProjeSec
 {
-    public class BirProjeSec
+    private static List<string> Projeler = new List<string>();
+
+    public static bool Sec()
     {
-        private static List<string> Projeler = new List<string>();
+        Console.Clear();
 
-        public static bool Sec()
+        var control = false;
+
+        Program.AnaBaslik
+            ("\nBir Proje Seç..");
+
+        Console.WriteLine("\n\t\tProjeler..." +
+            "\n");
+
+        for(int i = 1; i <= Projeler.Count; i++)
         {
-            Projeler.Clear();
+            Console.WriteLine("\t\t" + i + " -> " + Projeler[i-1]);
+        }
 
-            var projeler = new DirectoryInfo(App.currDirProjeler);
-
-            if (!Directory.Exists(projeler.FullName))
-            {
-                Directory.CreateDirectory(projeler.FullName);
-            }
-
-            foreach (var proje in projeler.GetDirectories())
-            {
-                Projeler.Add(proje.Name);
-            }
-
-            Console.WriteLine("\n***");
-
-            if (!Projeler.Any()) { return false; }
-
-            Console.WriteLine("\n" +
-                "* Bir Proje Seçiniz..." +
-                "\n");
-
-            int i = 1;
-
-            foreach (var proje in Projeler)
-            {
-                Console.WriteLine(i + " -> " + proje);
-
-                i++;
-            }
-
+        while (!control)
+        {
             int secilenOpsiyon = 0;
 
             bool secimDogruMu = false;
 
             while (!secimDogruMu)
             {
-                Console.Write("\nSeç: ");
+                Console.Write("\n\t\tBir proje seçiniz : ");
 
                 var sec = Console.ReadLine();
 
@@ -59,13 +40,49 @@ namespace ExGen.Aplikasyon.Islemler.YeniBirOzellikEkle.Adimlar
                 }
                 else
                 {
-                    Console.WriteLine("Geçersiz seçim, lütfen tekrar deneyin.");
+                    Program.Error("\n\t\tGeçersiz seçim, lütfen tekrar deneyin.");
                 }
             }
 
             App.BirProjeSec(Projeler[secilenOpsiyon - 1]);
 
-            return true;
+            Program.Success("\n\t\tSuccess");
+
+            if (!BirValikSec.VarMi())
+            {
+                control = false;
+            }
+            else
+            {
+                control = true;
+            }
         }
+        return true;
+    }
+
+    public static bool VarMi()
+    {
+        Projeler.Clear();
+
+        var projeler = new DirectoryInfo(App.currDirProjeler);
+
+        if (!Directory.Exists(projeler.FullName))
+        {
+            Directory.CreateDirectory(projeler.FullName);
+        }
+
+        foreach (var proje in projeler.GetDirectories())
+        {
+            Projeler.Add(proje.Name);
+        }
+
+        if (!Projeler.Any())
+        {
+            Program.Error("\n\t\tŞu an hiçbir proje yok !" +
+                    "\n\n\t\tÖncelikle bir proje oluşturunuz.");
+
+            return false;
+        }
+        return true;
     }
 }

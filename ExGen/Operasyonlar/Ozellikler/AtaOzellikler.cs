@@ -83,7 +83,7 @@ namespace ExGen.Operasyonlar.Ozellikler
         }
 
         public static string OzellikleriAls(List<string> sOzellikler
-            ,bool ekOzellikVarMi, bool alls=false)
+            , bool alls=false)
         {
             int i = 1;
 
